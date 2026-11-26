@@ -86,7 +86,7 @@ fun StudyPilotApp(userName: String) {
             startDestination = Tab.Home.route,
             modifier = Modifier.padding(padding)
         ) {
-            composable(Tab.Home.route) { HomeScreen(userName) }
+            composable(Tab.Home.route) { HomeScreen(userName, onOpenTimetable = { navController.navigate("planner_timetable") }) }
             composable(Tab.Planner.route) {
                 PlannerScreen(onOpenSubject = { id -> navController.navigate("planner/$id") }, onOpenExams = { navController.navigate("planner_exams") }, onOpenTimetable = { navController.navigate("planner_timetable") })
             }

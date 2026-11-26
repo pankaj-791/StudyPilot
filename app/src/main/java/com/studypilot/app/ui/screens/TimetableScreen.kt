@@ -66,7 +66,7 @@ fun formatMinutes(minutes: Int): String = when {
     else -> "${minutes / 60} h ${minutes % 60} min"
 }
 
-private fun dayTitle(epochDay: Long, today: Long): String {
+fun dayTitle(epochDay: Long, today: Long): String {
     val label = LocalDate.ofEpochDay(epochDay).format(DayFormat)
     return when (epochDay - today) {
         0L -> "Today · $label"
