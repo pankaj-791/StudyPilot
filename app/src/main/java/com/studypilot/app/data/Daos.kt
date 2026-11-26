@@ -1,0 +1,53 @@
+package com.studypilot.app.data
+
+import androidx.room.Dao
+import androidx.room.Delete
+import androidx.room.Insert
+import androidx.room.Query
+import androidx.room.Update
+import kotlinx.coroutines.flow.Flow
+
+@Dao
+interface SubjectDao {
+    @Query("SELECT * FROM subjects ORDER BY name COLLATE NOCASE")
+    fun observeAll(): Flow<List<Subject>>
+
+    @Insert
+    suspend fun insert(subject: Subject): Long
+
+    @Update
+    suspend fun update(subject: Subject)
+
+    @Delete
+    suspend fun delete(subject: Subject)
+}
+
+@Dao
+interface ChapterDao {
+    @Query("SELECT * FROM chapters WHERE subjectId = :subjectId ORDER BY createdAt")
+    fun observeForSubject(subjectId: Long): Flow<List<Chapter>>
+
+    @Insert
+    suspend fun insert(chapter: Chapter): Long
+
+    @Update
+    suspend fun update(chapter: Chapter)
+
+    @Delete
+    suspend fun delete(chapter: Chapter)
+}
+
+@Dao
+interface TopicDao {
+    @Query("SELECT * FROM topics WHERE chapterId = :chapterId ORDER BY createdAt")
+    fun observeForChapter(chapterId: Long): Flow<List<Topic>>
+
+    @Insert
+    suspend fun insert(topic: Topic): Long
+
+    @Update
+    suspend fun update(topic: Topic)
+
+    @Delete
+    suspend fun delete(topic: Topic)
+}
