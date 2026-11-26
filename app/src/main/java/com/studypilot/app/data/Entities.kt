@@ -54,3 +54,23 @@ data class Topic(
     val lastRevisedAt: Long? = null,
     val createdAt: Long = System.currentTimeMillis()
 )
+
+@Entity(
+    tableName = "exams",
+    foreignKeys = [
+        ForeignKey(
+            entity = Subject::class,
+            parentColumns = ["id"],
+            childColumns = ["subjectId"],
+            onDelete = ForeignKey.CASCADE
+        )
+    ],
+    indices = [Index("subjectId")]
+)
+data class Exam(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val subjectId: Long,
+    val name: String,
+    val dateEpochDay: Long,
+    val createdAt: Long = System.currentTimeMillis()
+)

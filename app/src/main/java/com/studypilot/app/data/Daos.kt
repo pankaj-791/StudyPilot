@@ -57,3 +57,21 @@ interface TopicDao {
     @Delete
     suspend fun delete(topic: Topic)
 }
+
+@Dao
+interface ExamDao {
+    @Query("SELECT * FROM exams WHERE subjectId = :subjectId ORDER BY dateEpochDay")
+    fun observeForSubject(subjectId: Long): Flow<List<Exam>>
+
+    @Query("SELECT * FROM exams ORDER BY dateEpochDay")
+    fun observeAll(): Flow<List<Exam>>
+
+    @Insert
+    suspend fun insert(exam: Exam): Long
+
+    @Update
+    suspend fun update(exam: Exam)
+
+    @Delete
+    suspend fun delete(exam: Exam)
+}

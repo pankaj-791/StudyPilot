@@ -25,6 +25,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.studypilot.app.ui.screens.ExamsScreen
 import com.studypilot.app.ui.screens.HomeScreen
 import com.studypilot.app.ui.screens.NotesScreen
 import com.studypilot.app.ui.screens.PlannerScreen
@@ -86,7 +87,7 @@ fun StudyPilotApp(userName: String) {
         ) {
             composable(Tab.Home.route) { HomeScreen(userName) }
             composable(Tab.Planner.route) {
-                PlannerScreen(onOpenSubject = { id -> navController.navigate("planner/$id") })
+                PlannerScreen(onOpenSubject = { id -> navController.navigate("planner/$id") }, onOpenExams = { navController.navigate("planner_exams") })
             }
             composable(
                 route = "planner/{subjectId}",
@@ -94,6 +95,7 @@ fun StudyPilotApp(userName: String) {
             ) {
                 SubjectDetailScreen(onBack = { navController.popBackStack() })
             }
+            composable("planner_exams") { ExamsScreen(onBack = { navController.popBackStack() }) }
             composable(Tab.Tutor.route) { TutorScreen() }
             composable(Tab.Notes.route) { NotesScreen() }
             composable(Tab.Progress.route) { ProgressScreen() }

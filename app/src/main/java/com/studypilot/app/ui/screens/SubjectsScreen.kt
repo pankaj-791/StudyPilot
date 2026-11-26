@@ -57,7 +57,7 @@ private val SubjectColors = listOf(0xFF7C3AED, 0xFF3B82F6, 0xFF22D3EE, 0xFF22C55
 private val DifficultyLabels = listOf("Easy", "Medium", "Hard")
 
 @Composable
-fun PlannerScreen(onOpenSubject: (Long) -> Unit, vm: SubjectsViewModel = viewModel()) {
+fun PlannerScreen(onOpenSubject: (Long) -> Unit, onOpenExams: () -> Unit, vm: SubjectsViewModel = viewModel()) {
     val subjects by vm.subjects.collectAsStateWithLifecycle()
     val error by vm.error.collectAsStateWithLifecycle()
     var showDialog by remember { mutableStateOf(false) }
@@ -71,6 +71,7 @@ fun PlannerScreen(onOpenSubject: (Long) -> Unit, vm: SubjectsViewModel = viewMod
             Spacer(Modifier.height(16.dp))
             Text("Planner", fontSize = 28.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground)
             Text("Your subjects", fontSize = 15.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            TextButton(onClick = onOpenExams) { Text("Exams") }
             Spacer(Modifier.height(16.dp))
             if (errorText != null) {
                 MessageCard(errorText, "Dismiss") { vm.clearError() }
