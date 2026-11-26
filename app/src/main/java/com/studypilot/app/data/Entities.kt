@@ -74,3 +74,32 @@ data class Exam(
     val dateEpochDay: Long,
     val createdAt: Long = System.currentTimeMillis()
 )
+
+@Entity(
+    tableName = "study_sessions",
+    foreignKeys = [
+        ForeignKey(
+            entity = Subject::class,
+            parentColumns = ["id"],
+            childColumns = ["subjectId"],
+            onDelete = ForeignKey.CASCADE
+        )
+    ],
+    indices = [Index("subjectId"), Index("dateEpochDay")]
+)
+data class StudySession(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val subjectId: Long,
+    val topicId: Long? = null,
+    val dateEpochDay: Long,
+    val durationMinutes: Int,
+    val isRevision: Boolean = false,
+    val status: Int = 0,
+    val createdAt: Long = System.currentTimeMillis()
+)
+
+object SessionStatus {
+    const val PLANNED = 0
+    const val DONE = 1
+    const val MISSED = 2
+}

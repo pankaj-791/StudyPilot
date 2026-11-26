@@ -14,9 +14,17 @@ private val MIGRATION_1_2 = object : Migration(1, 2) {
     }
 }
 
+private val MIGRATION_2_3 = object : Migration(2, 3) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("CREATE TABLE IF NOT EXISTS `study_sessions` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `subjectId` INTEGER NOT NULL, `topicId` INTEGER, `dateEpochDay` INTEGER NOT NULL, `durationMinutes` INTEGER NOT NULL, `isRevision` INTEGER NOT NULL, `status` INTEGER NOT NULL, `createdAt` INTEGER NOT NULL, FOREIGN KEY(`subjectId`) REFERENCES `subjects`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )")
+        db.execSQL("CREATE INDEX IF NOT EXISTS `index_study_sessions_subjectId` ON `study_sessions` (`subjectId`)")
+        db.execSQL("CREATE INDEX IF NOT EXISTS `index_study_sessions_dateEpochDay` ON `study_sessions` (`dateEpochDay`)")
+    }
+}
+
 @Database(
-    entities = [Subject::class, Chapter::class, Topic::class, Exam::class],
-    version = 2,
+    entities = [Subject::class, Chapter::class, Topic::class, Exam::class, StudySession::class],
+    version = 3,
     exportSchema = true
 )
 abstract class StudyPilotDatabase : RoomDatabase() {
@@ -24,6 +32,7 @@ abstract class StudyPilotDatabase : RoomDatabase() {
     abstract fun chapterDao(): ChapterDao
     abstract fun topicDao(): TopicDao
     abstract fun examDao(): ExamDao
+    abstract fun sessionDao(): SessionDao
 
     companion object {
         @Volatile
@@ -35,7 +44,7 @@ abstract class StudyPilotDatabase : RoomDatabase() {
                     context.applicationContext,
                     StudyPilotDatabase::class.java,
                     "studypilot.db"
-                ).addMigrations(MIGRATION_1_2).build().also { instance = it }
+                ).addMigrations(MIGRATION_1_2, MIGRATION_2_3).build().also { instance = it }
             }
     }
 }

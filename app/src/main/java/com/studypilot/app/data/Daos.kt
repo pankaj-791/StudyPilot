@@ -75,3 +75,27 @@ interface ExamDao {
     @Delete
     suspend fun delete(exam: Exam)
 }
+
+@Dao
+interface SessionDao {
+    @Query("SELECT * FROM study_sessions ORDER BY dateEpochDay, id")
+    fun observeAll(): Flow<List<StudySession>>
+
+    @Query("SELECT * FROM study_sessions WHERE dateEpochDay = :day ORDER BY id")
+    fun observeForDay(day: Long): Flow<List<StudySession>>
+
+    @Query("DELETE FROM study_sessions WHERE status = 0 AND dateEpochDay >= :fromDay")
+    suspend fun deletePlannedFrom(fromDay: Long)
+
+    @Insert
+    suspend fun insertAll(sessions: List<StudySession>)
+
+    @Insert
+    suspend fun insert(session: StudySession): Long
+
+    @Update
+    suspend fun update(session: StudySession)
+
+    @Delete
+    suspend fun delete(session: StudySession)
+}
