@@ -68,7 +68,7 @@ private fun TabScaffold(title: String, subtitle: String, buildPhase: String) {
 fun HomeScreen(userName: String) = TabScaffold("Hello, $userName!", "Your study dashboard", "Phase 4")
 
 @Composable
-fun PlannerScreen() = TabScaffold("Planner", "Your personalized study plan", "Phase 4")
+fun PlannerPlaceholder() = TabScaffold("Planner", "Your personalized study plan", "Phase 4")
 
 @Composable
 fun TutorScreen() = TabScaffold("AI Tutor", "Ask anything about your studies", "Phase 13")
