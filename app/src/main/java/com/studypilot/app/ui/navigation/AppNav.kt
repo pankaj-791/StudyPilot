@@ -32,6 +32,7 @@ import com.studypilot.app.ui.screens.PlannerScreen
 import com.studypilot.app.ui.screens.ProgressScreen
 import com.studypilot.app.ui.screens.SubjectDetailScreen
 import com.studypilot.app.ui.screens.TutorScreen
+import com.studypilot.app.ui.screens.TimetableScreen
 
 enum class Tab(val route: String, val label: String, val icon: ImageVector) {
     Home("home", "Home", Icons.Filled.Home),
@@ -87,7 +88,7 @@ fun StudyPilotApp(userName: String) {
         ) {
             composable(Tab.Home.route) { HomeScreen(userName) }
             composable(Tab.Planner.route) {
-                PlannerScreen(onOpenSubject = { id -> navController.navigate("planner/$id") }, onOpenExams = { navController.navigate("planner_exams") })
+                PlannerScreen(onOpenSubject = { id -> navController.navigate("planner/$id") }, onOpenExams = { navController.navigate("planner_exams") }, onOpenTimetable = { navController.navigate("planner_timetable") })
             }
             composable(
                 route = "planner/{subjectId}",
@@ -96,6 +97,7 @@ fun StudyPilotApp(userName: String) {
                 SubjectDetailScreen(onBack = { navController.popBackStack() })
             }
             composable("planner_exams") { ExamsScreen(onBack = { navController.popBackStack() }) }
+            composable("planner_timetable") { TimetableScreen(onBack = { navController.popBackStack() }) }
             composable(Tab.Tutor.route) { TutorScreen() }
             composable(Tab.Notes.route) { NotesScreen() }
             composable(Tab.Progress.route) { ProgressScreen() }
