@@ -22,9 +22,11 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -71,7 +73,7 @@ fun PlannerScreen(onOpenSubject: (Long) -> Unit, onOpenExams: () -> Unit, vm: Su
             Spacer(Modifier.height(16.dp))
             Text("Planner", fontSize = 28.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground)
             Text("Your subjects", fontSize = 15.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            TextButton(onClick = onOpenExams) { Text("Exams") }
+            Button(onClick = onOpenExams) { Icon(Icons.Filled.CalendarMonth, contentDescription = null); Text("  Exams") }
             Spacer(Modifier.height(16.dp))
             if (errorText != null) {
                 MessageCard(errorText, "Dismiss") { vm.clearError() }
