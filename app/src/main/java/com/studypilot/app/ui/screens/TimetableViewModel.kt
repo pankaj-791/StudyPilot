@@ -92,4 +92,12 @@ class TimetableViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun delete(session: StudySession) = launchSafely { db.sessionDao().delete(session) }
+
+    fun saveSession(existing: StudySession?, subjectId: Long, dateEpochDay: Long, minutes: Int) = launchSafely {
+        if (existing == null) {
+            db.sessionDao().insert(StudySession(subjectId = subjectId, dateEpochDay = dateEpochDay, durationMinutes = minutes))
+        } else {
+            db.sessionDao().update(existing.copy(subjectId = subjectId, dateEpochDay = dateEpochDay, durationMinutes = minutes, topicId = if (existing.subjectId == subjectId) existing.topicId else null))
+        }
+    }
 }

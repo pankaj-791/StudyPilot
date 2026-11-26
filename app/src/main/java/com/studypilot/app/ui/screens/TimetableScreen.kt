@@ -60,7 +60,7 @@ import java.time.format.DateTimeFormatter
 
 private val DayFormat = DateTimeFormatter.ofPattern("EEE d MMM")
 
-private fun formatMinutes(minutes: Int): String = when {
+fun formatMinutes(minutes: Int): String = when {
     minutes < 60 -> "$minutes min"
     minutes % 60 == 0 -> "${minutes / 60} h"
     else -> "${minutes / 60} h ${minutes % 60} min"
@@ -83,6 +83,8 @@ fun TimetableScreen(onBack: () -> Unit, vm: TimetableViewModel = viewModel()) {
     val draft by vm.draft.collectAsStateWithLifecycle()
     val error by vm.error.collectAsStateWithLifecycle()
     var showGenerate by remember { mutableStateOf(false) }
+    var showSessionDialog by remember { mutableStateOf(false) }
+    var editTarget by remember { mutableStateOf<StudySession?>(null) }
     val today = LocalDate.now().toEpochDay()
     val subjectById = subjects.associateBy { it.id }
     val topicNames = topics.associate { it.id to it.name }
@@ -108,6 +110,7 @@ fun TimetableScreen(onBack: () -> Unit, vm: TimetableViewModel = viewModel()) {
                 DraftBanner(draftList, onAccept = { vm.acceptDraft() }, onDiscard = { vm.discardDraft() })
                 Spacer(Modifier.height(12.dp))
             }
+            if (draftList == null) { OutlinedButton(onClick = { editTarget = null; showSessionDialog = true }) { Text("+ Add session") }; Spacer(Modifier.height(8.dp)) }
             when {
                 shown == null -> Box(Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) {
                     CircularProgressIndicator()
@@ -132,6 +135,7 @@ fun TimetableScreen(onBack: () -> Unit, vm: TimetableViewModel = viewModel()) {
                                     isDraft = draftList != null,
                                     isPast = s.dateEpochDay < today,
                                     onToggleDone = { vm.toggleDone(s) },
+                                    onEdit = { editTarget = s; showSessionDialog = true },
                                     onDelete = { vm.delete(s) }
                                 )
                             }
@@ -148,6 +152,7 @@ fun TimetableScreen(onBack: () -> Unit, vm: TimetableViewModel = viewModel()) {
         )
     }
 
+    if (showSessionDialog && subjects.isNotEmpty()) SessionEditor(vm, subjects, editTarget) { showSessionDialog = false }
     if (showGenerate) {
         GenerateDialog(
             initialMinutes = vm.savedDailyMinutes,
@@ -197,6 +202,7 @@ private fun SessionCard(
     isDraft: Boolean,
     isPast: Boolean,
     onToggleDone: () -> Unit,
+    onEdit: () -> Unit,
     onDelete: () -> Unit
 ) {
     val done = session.status == SessionStatus.DONE
@@ -211,7 +217,7 @@ private fun SessionCard(
         shape = MaterialTheme.shapes.medium,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
     ) {
-        Row(Modifier.padding(horizontal = 8.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.clickable { if (!isDraft) onEdit() }.padding(horizontal = 8.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             if (isDraft) Spacer(Modifier.width(12.dp)) else Checkbox(checked = done, onCheckedChange = { onToggleDone() })
             Box(Modifier.size(12.dp).clip(CircleShape).background(subject?.let { Color(it.colorArgb) } ?: Color.Gray))
             Spacer(Modifier.width(10.dp))
