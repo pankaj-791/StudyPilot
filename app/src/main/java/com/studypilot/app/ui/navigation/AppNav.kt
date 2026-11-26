@@ -38,7 +38,7 @@ enum class Tab(val route: String, val label: String, val icon: ImageVector) {
 }
 
 @Composable
-fun StudyPilotApp() {
+fun StudyPilotApp(userName: String) {
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
@@ -76,7 +76,7 @@ fun StudyPilotApp() {
             startDestination = Tab.Home.route,
             modifier = Modifier.padding(padding)
         ) {
-            composable(Tab.Home.route) { HomeScreen() }
+            composable(Tab.Home.route) { HomeScreen(userName) }
             composable(Tab.Planner.route) { PlannerScreen() }
             composable(Tab.Tutor.route) { TutorScreen() }
             composable(Tab.Notes.route) { NotesScreen() }
