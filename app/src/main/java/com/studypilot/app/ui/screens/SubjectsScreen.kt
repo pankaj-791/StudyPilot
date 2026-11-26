@@ -57,7 +57,7 @@ private val SubjectColors = listOf(0xFF7C3AED, 0xFF3B82F6, 0xFF22D3EE, 0xFF22C55
 private val DifficultyLabels = listOf("Easy", "Medium", "Hard")
 
 @Composable
-fun PlannerScreen(vm: SubjectsViewModel = viewModel()) {
+fun PlannerScreen(onOpenSubject: (Long) -> Unit, vm: SubjectsViewModel = viewModel()) {
     val subjects by vm.subjects.collectAsStateWithLifecycle()
     val error by vm.error.collectAsStateWithLifecycle()
     var showDialog by remember { mutableStateOf(false) }
@@ -88,6 +88,7 @@ fun PlannerScreen(vm: SubjectsViewModel = viewModel()) {
                     items(list, key = { it.id }) { subject ->
                         SubjectCard(
                             subject = subject,
+                            onOpen = { onOpenSubject(subject.id) },
                             onEdit = { editTarget = subject; showDialog = true },
                             onDelete = { deleteTarget = subject }
                         )
@@ -130,7 +131,7 @@ fun PlannerScreen(vm: SubjectsViewModel = viewModel()) {
 }
 
 @Composable
-private fun MessageCard(text: String, actionLabel: String?, onAction: () -> Unit) {
+fun MessageCard(text: String, actionLabel: String?, onAction: () -> Unit) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.medium,
@@ -146,13 +147,13 @@ private fun MessageCard(text: String, actionLabel: String?, onAction: () -> Unit
 }
 
 @Composable
-private fun SubjectCard(subject: Subject, onEdit: () -> Unit, onDelete: () -> Unit) {
+private fun SubjectCard(subject: Subject, onOpen: () -> Unit, onEdit: () -> Unit, onDelete: () -> Unit) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.medium,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
     ) {
-        Row(modifier = Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(modifier = Modifier.clickable { onOpen() }.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(14.dp).clip(CircleShape).background(Color(subject.colorArgb)))
             Spacer(Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {

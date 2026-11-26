@@ -12,6 +12,9 @@ interface SubjectDao {
     @Query("SELECT * FROM subjects ORDER BY name COLLATE NOCASE")
     fun observeAll(): Flow<List<Subject>>
 
+    @Query("SELECT * FROM subjects WHERE id = :id")
+    fun observeById(id: Long): Flow<Subject?>
+
     @Insert
     suspend fun insert(subject: Subject): Long
 
@@ -41,6 +44,9 @@ interface ChapterDao {
 interface TopicDao {
     @Query("SELECT * FROM topics WHERE chapterId = :chapterId ORDER BY createdAt")
     fun observeForChapter(chapterId: Long): Flow<List<Topic>>
+
+    @Query("SELECT topics.* FROM topics INNER JOIN chapters ON topics.chapterId = chapters.id WHERE chapters.subjectId = :subjectId ORDER BY topics.createdAt")
+    fun observeForSubject(subjectId: Long): Flow<List<Topic>>
 
     @Insert
     suspend fun insert(topic: Topic): Long

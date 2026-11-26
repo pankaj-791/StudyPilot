@@ -8,25 +8,28 @@ import androidx.compose.material.icons.filled.EditNote
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.SmartToy
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.studypilot.app.ui.screens.HomeScreen
 import com.studypilot.app.ui.screens.NotesScreen
 import com.studypilot.app.ui.screens.PlannerScreen
 import com.studypilot.app.ui.screens.ProgressScreen
+import com.studypilot.app.ui.screens.SubjectDetailScreen
 import com.studypilot.app.ui.screens.TutorScreen
 
 enum class Tab(val route: String, val label: String, val icon: ImageVector) {
@@ -48,15 +51,20 @@ fun StudyPilotApp(userName: String) {
         bottomBar = {
             NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
                 Tab.entries.forEach { tab ->
+                    val selected = currentRoute?.startsWith(tab.route) == true
                     NavigationBarItem(
-                        selected = currentRoute == tab.route,
+                        selected = selected,
                         onClick = {
-                            navController.navigate(tab.route) {
-                                popUpTo(navController.graph.findStartDestination().id) {
-                                    saveState = true
+                            if (selected) {
+                                navController.popBackStack(tab.route, inclusive = false)
+                            } else {
+                                navController.navigate(tab.route) {
+                                    popUpTo(navController.graph.findStartDestination().id) {
+                                        saveState = true
+                                    }
+                                    launchSingleTop = true
+                                    restoreState = true
                                 }
-                                launchSingleTop = true
-                                restoreState = true
                             }
                         },
                         icon = { Icon(tab.icon, contentDescription = tab.label) },
@@ -77,7 +85,15 @@ fun StudyPilotApp(userName: String) {
             modifier = Modifier.padding(padding)
         ) {
             composable(Tab.Home.route) { HomeScreen(userName) }
-            composable(Tab.Planner.route) { PlannerScreen() }
+            composable(Tab.Planner.route) {
+                PlannerScreen(onOpenSubject = { id -> navController.navigate("planner/$id") })
+            }
+            composable(
+                route = "planner/{subjectId}",
+                arguments = listOf(navArgument("subjectId") { type = NavType.LongType })
+            ) {
+                SubjectDetailScreen(onBack = { navController.popBackStack() })
+            }
             composable(Tab.Tutor.route) { TutorScreen() }
             composable(Tab.Notes.route) { NotesScreen() }
             composable(Tab.Progress.route) { ProgressScreen() }
