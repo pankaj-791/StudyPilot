@@ -103,3 +103,25 @@ object SessionStatus {
     const val DONE = 1
     const val MISSED = 2
 }
+
+@Entity(
+    tableName = "notes",
+    foreignKeys = [
+        ForeignKey(
+            entity = Subject::class,
+            parentColumns = ["id"],
+            childColumns = ["subjectId"],
+            onDelete = ForeignKey.SET_NULL
+        )
+    ],
+    indices = [Index("subjectId")]
+)
+data class Note(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val subjectId: Long? = null,
+    val title: String,
+    val content: String,
+    val isFavorite: Boolean = false,
+    val createdAt: Long = System.currentTimeMillis(),
+    val updatedAt: Long = System.currentTimeMillis()
+)
