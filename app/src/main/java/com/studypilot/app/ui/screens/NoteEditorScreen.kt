@@ -112,6 +112,7 @@ fun NoteEditorScreen(onBack: () -> Unit, vm: NoteEditorViewModel = viewModel()) 
                     }
                 }
                 Spacer(Modifier.height(8.dp))
+                AttachmentsSection(vm)
                 if (preview) {
                     Card(
                         modifier = Modifier.fillMaxWidth(),
