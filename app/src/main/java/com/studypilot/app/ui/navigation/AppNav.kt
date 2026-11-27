@@ -28,6 +28,7 @@ import androidx.navigation.navArgument
 import com.studypilot.app.ui.screens.ExamsScreen
 import com.studypilot.app.ui.screens.HomeScreen
 import com.studypilot.app.ui.screens.NotesScreen
+import com.studypilot.app.ui.screens.NoteEditorScreen
 import com.studypilot.app.ui.screens.PlannerScreen
 import com.studypilot.app.ui.screens.ProgressScreen
 import com.studypilot.app.ui.screens.SubjectDetailScreen
@@ -99,7 +100,8 @@ fun StudyPilotApp(userName: String) {
             composable("planner_exams") { ExamsScreen(onBack = { navController.popBackStack() }) }
             composable("planner_timetable") { TimetableScreen(onBack = { navController.popBackStack() }) }
             composable(Tab.Tutor.route) { TutorScreen() }
-            composable(Tab.Notes.route) { NotesScreen() }
+            composable(route = "notes/{noteId}", arguments = listOf(navArgument("noteId") { type = NavType.LongType })) { NoteEditorScreen(onBack = { navController.popBackStack() }) }
+            composable(Tab.Notes.route) { NotesScreen(onOpenNote = { id -> navController.navigate("notes/$id") }) }
             composable(Tab.Progress.route) { ProgressScreen() }
         }
     }
