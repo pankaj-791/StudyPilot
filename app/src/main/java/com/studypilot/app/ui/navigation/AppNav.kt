@@ -28,6 +28,8 @@ import androidx.navigation.navArgument
 import com.studypilot.app.ui.screens.ExamsScreen
 import com.studypilot.app.ui.screens.HomeScreen
 import com.studypilot.app.ui.screens.NotesScreen
+import com.studypilot.app.ui.screens.FlashcardReviewScreen
+import com.studypilot.app.ui.screens.FlashcardsScreen
 import com.studypilot.app.ui.screens.NoteEditorScreen
 import com.studypilot.app.ui.screens.PlannerScreen
 import com.studypilot.app.ui.screens.ProgressScreen
@@ -101,7 +103,9 @@ fun StudyPilotApp(userName: String) {
             composable("planner_timetable") { TimetableScreen(onBack = { navController.popBackStack() }) }
             composable(Tab.Tutor.route) { TutorScreen() }
             composable(route = "notes/{noteId}", arguments = listOf(navArgument("noteId") { type = NavType.LongType })) { NoteEditorScreen(onBack = { navController.popBackStack() }) }
-            composable(Tab.Notes.route) { NotesScreen(onOpenNote = { id -> navController.navigate("notes/$id") }) }
+            composable("notes_flashcards") { FlashcardsScreen(onBack = { navController.popBackStack() }, onReview = { id -> navController.navigate("notes_review/$id") }) }
+            composable(route = "notes_review/{subjectId}", arguments = listOf(navArgument("subjectId") { type = NavType.LongType })) { FlashcardReviewScreen(onBack = { navController.popBackStack() }) }
+            composable(Tab.Notes.route) { NotesScreen(onOpenNote = { id -> navController.navigate("notes/$id") }, onOpenFlashcards = { navController.navigate("notes_flashcards") }) }
             composable(Tab.Progress.route) { ProgressScreen() }
         }
     }

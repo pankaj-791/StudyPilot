@@ -134,3 +134,21 @@ interface AttachmentDao {
     @Delete
     suspend fun delete(attachment: Attachment)
 }
+
+@Dao
+interface FlashcardDao {
+    @Query("SELECT * FROM flashcards ORDER BY createdAt DESC")
+    fun observeAll(): Flow<List<Flashcard>>
+
+    @Query("SELECT * FROM flashcards")
+    suspend fun getAll(): List<Flashcard>
+
+    @Insert
+    suspend fun insert(card: Flashcard): Long
+
+    @Update
+    suspend fun update(card: Flashcard)
+
+    @Delete
+    suspend fun delete(card: Flashcard)
+}

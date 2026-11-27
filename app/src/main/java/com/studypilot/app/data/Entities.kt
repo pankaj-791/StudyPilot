@@ -140,3 +140,19 @@ data class Attachment(
     val sizeBytes: Long,
     val createdAt: Long
 )
+
+@Entity(
+    tableName = "flashcards",
+    foreignKeys = [ForeignKey(entity = Subject::class, parentColumns = ["id"], childColumns = ["subjectId"], onDelete = ForeignKey.SET_NULL)],
+    indices = [Index("subjectId")]
+)
+data class Flashcard(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val subjectId: Long?,
+    val front: String,
+    val back: String,
+    val box: Int = 0,
+    val dueEpochDay: Long,
+    val reviewCount: Int = 0,
+    val createdAt: Long
+)
