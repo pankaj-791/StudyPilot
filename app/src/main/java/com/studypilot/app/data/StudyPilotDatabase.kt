@@ -37,8 +37,8 @@ private val MIGRATION_4_5 = object : Migration(4, 5) {
 }
 
 @Database(
-    entities = [Subject::class, Chapter::class, Topic::class, Exam::class, StudySession::class, Note::class, Attachment::class, Flashcard::class],
-    version = 6,
+    entities = [Subject::class, Chapter::class, Topic::class, Exam::class, StudySession::class, Note::class, Attachment::class, Flashcard::class, Quiz::class, QuizQuestion::class, QuizAttempt::class],
+    version = 7,
     exportSchema = true
 )
 abstract class StudyPilotDatabase : RoomDatabase() {
@@ -50,6 +50,7 @@ abstract class StudyPilotDatabase : RoomDatabase() {
     abstract fun noteDao(): NoteDao
     abstract fun attachmentDao(): AttachmentDao
     abstract fun flashcardDao(): FlashcardDao
+    abstract fun quizDao(): QuizDao
 
     companion object {
         @Volatile
@@ -61,7 +62,7 @@ abstract class StudyPilotDatabase : RoomDatabase() {
                     context.applicationContext,
                     StudyPilotDatabase::class.java,
                     "studypilot.db"
-                ).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6).build().also { instance = it }
+                ).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7).build().also { instance = it }
             }
     }
 }

@@ -156,3 +156,48 @@ data class Flashcard(
     val reviewCount: Int = 0,
     val createdAt: Long
 )
+
+@Entity(
+    tableName = "quizzes",
+    foreignKeys = [ForeignKey(entity = Subject::class, parentColumns = ["id"], childColumns = ["subjectId"], onDelete = ForeignKey.SET_NULL)],
+    indices = [Index("subjectId")]
+)
+data class Quiz(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val subjectId: Long?,
+    val title: String,
+    val createdAt: Long
+)
+
+@Entity(
+    tableName = "quiz_questions",
+    foreignKeys = [ForeignKey(entity = Quiz::class, parentColumns = ["id"], childColumns = ["quizId"], onDelete = ForeignKey.CASCADE)],
+    indices = [Index("quizId")]
+)
+data class QuizQuestion(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val quizId: Long,
+    val text: String,
+    val optionA: String,
+    val optionB: String,
+    val optionC: String,
+    val optionD: String,
+    val correctIndex: Int,
+    val explanation: String,
+    val createdAt: Long
+) {
+    fun optionList(): List<String> = listOf(optionA, optionB, optionC, optionD)
+}
+
+@Entity(
+    tableName = "quiz_attempts",
+    foreignKeys = [ForeignKey(entity = Quiz::class, parentColumns = ["id"], childColumns = ["quizId"], onDelete = ForeignKey.CASCADE)],
+    indices = [Index("quizId")]
+)
+data class QuizAttempt(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val quizId: Long,
+    val score: Int,
+    val total: Int,
+    val takenAt: Long
+)

@@ -152,3 +152,47 @@ interface FlashcardDao {
     @Delete
     suspend fun delete(card: Flashcard)
 }
+
+data class QuizCount(val quizId: Long, val questionCount: Int)
+
+@Dao
+interface QuizDao {
+    @Query("SELECT * FROM quizzes ORDER BY createdAt DESC")
+    fun observeAll(): Flow<List<Quiz>>
+
+    @Query("SELECT * FROM quizzes WHERE id = :id")
+    fun observeById(id: Long): Flow<Quiz?>
+
+    @Insert
+    suspend fun insert(quiz: Quiz): Long
+
+    @Delete
+    suspend fun delete(quiz: Quiz)
+
+    @Query("SELECT quizId, COUNT(*) AS questionCount FROM quiz_questions GROUP BY quizId")
+    fun observeQuestionCounts(): Flow<List<QuizCount>>
+
+    @Query("SELECT * FROM quiz_questions WHERE quizId = :quizId ORDER BY id")
+    fun observeQuestions(quizId: Long): Flow<List<QuizQuestion>>
+
+    @Query("SELECT * FROM quiz_questions WHERE quizId = :quizId")
+    suspend fun getQuestions(quizId: Long): List<QuizQuestion>
+
+    @Insert
+    suspend fun insertQuestion(question: QuizQuestion): Long
+
+    @Update
+    suspend fun updateQuestion(question: QuizQuestion)
+
+    @Delete
+    suspend fun deleteQuestion(question: QuizQuestion)
+
+    @Query("SELECT * FROM quiz_attempts ORDER BY takenAt DESC")
+    fun observeAllAttempts(): Flow<List<QuizAttempt>>
+
+    @Query("SELECT * FROM quiz_attempts WHERE quizId = :quizId ORDER BY takenAt DESC")
+    fun observeAttempts(quizId: Long): Flow<List<QuizAttempt>>
+
+    @Insert
+    suspend fun insertAttempt(attempt: QuizAttempt): Long
+}

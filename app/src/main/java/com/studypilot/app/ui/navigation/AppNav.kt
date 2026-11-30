@@ -28,6 +28,9 @@ import androidx.navigation.navArgument
 import com.studypilot.app.ui.screens.ExamsScreen
 import com.studypilot.app.ui.screens.HomeScreen
 import com.studypilot.app.ui.screens.NotesScreen
+import com.studypilot.app.ui.screens.QuizTakeScreen
+import com.studypilot.app.ui.screens.QuizDetailScreen
+import com.studypilot.app.ui.screens.QuizzesScreen
 import com.studypilot.app.ui.screens.FlashcardReviewScreen
 import com.studypilot.app.ui.screens.FlashcardsScreen
 import com.studypilot.app.ui.screens.NoteEditorScreen
@@ -105,7 +108,10 @@ fun StudyPilotApp(userName: String) {
             composable(route = "notes/{noteId}", arguments = listOf(navArgument("noteId") { type = NavType.LongType })) { NoteEditorScreen(onBack = { navController.popBackStack() }) }
             composable("notes_flashcards") { FlashcardsScreen(onBack = { navController.popBackStack() }, onReview = { id -> navController.navigate("notes_review/$id") }) }
             composable(route = "notes_review/{subjectId}", arguments = listOf(navArgument("subjectId") { type = NavType.LongType })) { FlashcardReviewScreen(onBack = { navController.popBackStack() }) }
-            composable(Tab.Notes.route) { NotesScreen(onOpenNote = { id -> navController.navigate("notes/$id") }, onOpenFlashcards = { navController.navigate("notes_flashcards") }) }
+            composable("notes_quizzes") { QuizzesScreen(onBack = { navController.popBackStack() }, onOpenQuiz = { id -> navController.navigate("notes_quiz/$id") }) }
+            composable(route = "notes_quiz/{quizId}", arguments = listOf(navArgument("quizId") { type = NavType.LongType })) { QuizDetailScreen(onBack = { navController.popBackStack() }, onStart = { id -> navController.navigate("notes_quiz_take/$id") }) }
+            composable(route = "notes_quiz_take/{quizId}", arguments = listOf(navArgument("quizId") { type = NavType.LongType })) { QuizTakeScreen(onBack = { navController.popBackStack() }) }
+            composable(Tab.Notes.route) { NotesScreen(onOpenNote = { id -> navController.navigate("notes/$id") }, onOpenFlashcards = { navController.navigate("notes_flashcards") }, onOpenQuizzes = { navController.navigate("notes_quizzes") }) }
             composable(Tab.Progress.route) { ProgressScreen() }
         }
     }
