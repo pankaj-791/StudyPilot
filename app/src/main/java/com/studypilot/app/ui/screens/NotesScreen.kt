@@ -58,7 +58,7 @@ import java.time.format.DateTimeFormatter
 private val NoteDateFormat = DateTimeFormatter.ofPattern("d MMM")
 
 @Composable
-fun NotesScreen(onOpenNote: (Long) -> Unit, onOpenFlashcards: () -> Unit, onOpenQuizzes: () -> Unit, vm: NotesViewModel = viewModel()) {
+fun NotesScreen(onOpenNote: (Long) -> Unit, onOpenFlashcards: () -> Unit, onOpenQuizzes: () -> Unit, onOpenFormulas: () -> Unit, vm: NotesViewModel = viewModel()) {
     val notes by vm.notes.collectAsStateWithLifecycle()
     val subjects by vm.subjects.collectAsStateWithLifecycle()
     val query by vm.query.collectAsStateWithLifecycle()
@@ -76,7 +76,7 @@ fun NotesScreen(onOpenNote: (Long) -> Unit, onOpenFlashcards: () -> Unit, onOpen
             Text("Notes", fontSize = 28.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground)
             Text("Your study notes", fontSize = 15.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.height(8.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { androidx.compose.material3.OutlinedButton(onClick = onOpenFlashcards) { Text("Flashcards") }; androidx.compose.material3.OutlinedButton(onClick = onOpenQuizzes) { Text("Quizzes") } }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) { androidx.compose.material3.OutlinedButton(onClick = onOpenFlashcards, modifier = Modifier.weight(1f), contentPadding = PaddingValues(horizontal = 4.dp)) { Text("Flashcards", maxLines = 1) }; androidx.compose.material3.OutlinedButton(onClick = onOpenQuizzes, modifier = Modifier.weight(1f), contentPadding = PaddingValues(horizontal = 4.dp)) { Text("Quizzes", maxLines = 1) }; androidx.compose.material3.OutlinedButton(onClick = onOpenFormulas, modifier = Modifier.weight(1f), contentPadding = PaddingValues(horizontal = 4.dp)) { Text("Formulas", maxLines = 1) } }
             Spacer(Modifier.height(12.dp))
             OutlinedTextField(
                 value = query,

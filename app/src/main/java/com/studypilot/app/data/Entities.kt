@@ -201,3 +201,18 @@ data class QuizAttempt(
     val total: Int,
     val takenAt: Long
 )
+
+@Entity(
+    tableName = "formulas",
+    foreignKeys = [ForeignKey(entity = Subject::class, parentColumns = ["id"], childColumns = ["subjectId"], onDelete = ForeignKey.SET_NULL)],
+    indices = [Index("subjectId")]
+)
+data class Formula(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val subjectId: Long?,
+    val name: String,
+    val expression: String,
+    val notes: String,
+    val isFavorite: Boolean = false,
+    val createdAt: Long
+)

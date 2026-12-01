@@ -196,3 +196,21 @@ interface QuizDao {
     @Insert
     suspend fun insertAttempt(attempt: QuizAttempt): Long
 }
+
+@Dao
+interface FormulaDao {
+    @Query("SELECT * FROM formulas ORDER BY name COLLATE NOCASE")
+    fun observeAll(): Flow<List<Formula>>
+
+    @Insert
+    suspend fun insert(formula: Formula): Long
+
+    @Insert
+    suspend fun insertAll(formulas: List<Formula>)
+
+    @Update
+    suspend fun update(formula: Formula)
+
+    @Delete
+    suspend fun delete(formula: Formula)
+}
