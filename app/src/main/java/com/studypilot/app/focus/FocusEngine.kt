@@ -103,6 +103,7 @@ object FocusEngine {
             focusStartedAt = System.currentTimeMillis()
         }
         _state.value = s.copy(running = true, message = null)
+        appContext?.let { ctx -> FocusService.begin(ctx)?.let { err -> _state.update { it.copy(message = err) } } }
         ticker?.cancel()
         ticker = scope.launch {
             while (isActive) {
@@ -141,9 +142,11 @@ object FocusEngine {
             val total = PomodoroLogic.seconds(next, s.plan)
             val text = if (next == Phase.LONG_BREAK) "Focus session complete! You earned a long break." else "Focus session complete! Time for a short break."
             _state.value = s.copy(phase = next, running = false, remainingSeconds = total, totalSeconds = total, completedFocus = done, message = text)
+            appContext?.let { FocusNotifications.alert(it, text) }
         } else {
             val total = PomodoroLogic.seconds(Phase.FOCUS, s.plan)
             _state.value = s.copy(phase = Phase.FOCUS, running = false, remainingSeconds = total, totalSeconds = total, message = "Break over. Ready for the next focus session?")
+            appContext?.let { FocusNotifications.alert(it, "Break over. Ready for the next focus session?") }
         }
     }
 

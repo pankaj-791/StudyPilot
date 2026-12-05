@@ -56,6 +56,7 @@ fun FocusScreen(onBack: () -> Unit, onOpenHistory: () -> Unit, vm: FocusViewMode
     val subjects by vm.subjects.collectAsStateWithLifecycle()
     var showSettings by remember { mutableStateOf(false) }
     val view = LocalView.current
+    val starter = rememberFocusStarter()
     DisposableEffect(s.running) {
         view.keepScreenOn = s.running
         onDispose { view.keepScreenOn = false }
@@ -74,6 +75,7 @@ fun FocusScreen(onBack: () -> Unit, onOpenHistory: () -> Unit, vm: FocusViewMode
             IconButton(onClick = onOpenHistory) { Icon(Icons.Filled.History, contentDescription = "Focus history") }
         }
         Spacer(Modifier.height(8.dp))
+        if (!starter.notificationsOn) { MessageCard("Notifications are off, so you will not be alerted when a session ends.", "Open settings") { starter.openSettings() }; Spacer(Modifier.height(8.dp)) }
         s.message?.let {
             MessageCard(it, "OK") { FocusEngine.dismissMessage() }
             Spacer(Modifier.height(8.dp))
@@ -119,7 +121,7 @@ fun FocusScreen(onBack: () -> Unit, onOpenHistory: () -> Unit, vm: FocusViewMode
         Spacer(Modifier.height(24.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Button(
-                onClick = { if (s.running) FocusEngine.pause() else FocusEngine.start() },
+                onClick = { if (s.running) FocusEngine.pause() else starter.start() },
                 modifier = Modifier.weight(1f)
             ) {
                 Text(
