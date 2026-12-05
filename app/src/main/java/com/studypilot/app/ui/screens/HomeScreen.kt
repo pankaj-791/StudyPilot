@@ -63,7 +63,7 @@ fun HomeScreen(userName: String, onOpenTimetable: () -> Unit, onOpenFocus: () ->
         } else {
             Text(if (d.streakDays > 0) "${d.streakDays}-day streak. Keep it going!" else "Let's get studying today.", fontSize = 15.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             GoalCard(d, onOpenTimetable)
-            FocusEntryCard(onOpenFocus)
+            FocusEntryCard(onOpenFocus, d.focusTodayMinutes, d.focusTotalMinutes)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 StatCard("Study time", formatMinutes(d.totalDoneMinutes), Modifier.weight(1f))
                 StatCard("Sessions done", "${d.doneCount}", Modifier.weight(1f))

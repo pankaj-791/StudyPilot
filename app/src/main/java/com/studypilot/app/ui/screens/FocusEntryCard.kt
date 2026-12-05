@@ -22,7 +22,7 @@ import com.studypilot.app.domain.PomodoroLogic
 import com.studypilot.app.focus.FocusEngine
 
 @Composable
-fun FocusEntryCard(onOpenFocus: () -> Unit) {
+fun FocusEntryCard(onOpenFocus: () -> Unit, todayMinutes: Int, totalMinutes: Int) {
     val s by FocusEngine.state.collectAsStateWithLifecycle()
     val started = s.running || s.remainingSeconds != s.totalSeconds
     Card(
@@ -38,6 +38,11 @@ fun FocusEntryCard(onOpenFocus: () -> Unit) {
                     fontSize = 18.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface
+                )
+                Text(
+                    "Focused today: ${formatMinutes(todayMinutes)}  |  Total: ${formatMinutes(totalMinutes)}",
+                    fontSize = 12.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
             Button(onClick = onOpenFocus) { Text(if (started) "Open" else "Focus") }

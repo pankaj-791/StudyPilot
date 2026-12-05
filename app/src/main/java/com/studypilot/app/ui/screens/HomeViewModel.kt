@@ -15,13 +15,20 @@ import java.time.LocalDate
 class HomeViewModel(app: Application) : AndroidViewModel(app) {
     private val db = StudyPilotDatabase.get(app)
 
+    private val examsAndFocus = combine(db.examDao().observeAll(), db.focusDao().observeAll()) { exams, focus ->
+        exams to focus
+    }
+
     val dashboard: StateFlow<DashboardData?> = combine(
         db.sessionDao().observeAll(),
         db.subjectDao().observeAll(),
         db.chapterDao().observeAll(),
         db.topicDao().observeAll(),
-        db.examDao().observeAll()
-    ) { sessions, subjects, chapters, topics, exams ->
-        DashboardCalculator.calculate(sessions, subjects, chapters, topics, exams, LocalDate.now().toEpochDay())
+        examsAndFocus
+    ) { sessions, subjects, chapters, topics, examsFocus ->
+        DashboardCalculator.calculate(
+            sessions, subjects, chapters, topics, examsFocus.first,
+            LocalDate.now().toEpochDay(), examsFocus.second
+        )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
 }
