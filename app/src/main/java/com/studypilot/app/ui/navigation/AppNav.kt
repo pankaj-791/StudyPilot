@@ -28,6 +28,7 @@ import androidx.navigation.navArgument
 import com.studypilot.app.ui.screens.ExamsScreen
 import com.studypilot.app.ui.screens.HomeScreen
 import com.studypilot.app.ui.screens.NotesScreen
+import com.studypilot.app.ui.screens.GuardScreen
 import com.studypilot.app.ui.screens.FocusHistoryScreen
 import com.studypilot.app.ui.screens.FocusScreen
 import com.studypilot.app.ui.screens.FormulasScreen
@@ -95,7 +96,7 @@ fun StudyPilotApp(userName: String) {
             startDestination = Tab.Home.route,
             modifier = Modifier.padding(padding)
         ) {
-            composable(Tab.Home.route) { HomeScreen(userName, onOpenTimetable = { navController.navigate("planner_timetable") }, onOpenFocus = { navController.navigate("home_focus") }) }
+            composable(Tab.Home.route) { HomeScreen(userName, onOpenTimetable = { navController.navigate("planner_timetable") }, onOpenFocus = { navController.navigate("home_focus") }, onOpenGuard = { navController.navigate("home_guard") }) }
             composable(Tab.Planner.route) {
                 PlannerScreen(onOpenSubject = { id -> navController.navigate("planner/$id") }, onOpenExams = { navController.navigate("planner_exams") }, onOpenTimetable = { navController.navigate("planner_timetable") })
             }
@@ -117,6 +118,7 @@ fun StudyPilotApp(userName: String) {
             composable("notes_formulas") { FormulasScreen(onBack = { navController.popBackStack() }) }
             composable("home_focus") { FocusScreen(onBack = { navController.popBackStack() }, onOpenHistory = { navController.navigate("home_focus_history") }) }
             composable("home_focus_history") { FocusHistoryScreen(onBack = { navController.popBackStack() }) }
+        composable("home_guard") { GuardScreen(onBack = { navController.popBackStack() }) }
             composable(Tab.Notes.route) { NotesScreen(onOpenNote = { id -> navController.navigate("notes/$id") }, onOpenFlashcards = { navController.navigate("notes_flashcards") }, onOpenQuizzes = { navController.navigate("notes_quizzes") }, onOpenFormulas = { navController.navigate("notes_formulas") }) }
             composable(Tab.Progress.route) { ProgressScreen() }
         }
