@@ -2,9 +2,17 @@ package com.studypilot.app.guard
 
 import android.accessibilityservice.AccessibilityService
 import android.content.Intent
+import android.os.Handler
+import android.os.Looper
+import android.os.SystemClock
 import android.view.accessibility.AccessibilityEvent
+import com.studypilot.app.domain.BlockDebounce
+import com.studypilot.app.domain.BlockDecision
 
 class FocusGuardAccessibilityService : AccessibilityService() {
+    private val handler = Handler(Looper.getMainLooper())
+    private val debounce = BlockDebounce()
+
     override fun onServiceConnected() {
         super.onServiceConnected()
         ForegroundTracker.setConnected(true)
@@ -14,12 +22,22 @@ class FocusGuardAccessibilityService : AccessibilityService() {
         if (event == null || event.eventType != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return
         val pkg = event.packageName?.toString() ?: return
         ForegroundTracker.report(pkg)
+        if (!GuardSession.isActive()) return
+        val block = BlockDecision.shouldBlock(
+            pkg, GuardSettings.readMode(this), GuardLists.read(this), Exemptions.get(this)
+        )
+        if (!block) return
+        if (!debounce.allow(pkg, SystemClock.elapsedRealtime())) return
+        GuardSession.recordBlock(pkg)
+        performGlobalAction(GLOBAL_ACTION_HOME)
+        handler.postDelayed({ BlockActivity.launch(this, pkg) }, 350)
     }
 
     override fun onInterrupt() {
     }
 
     override fun onUnbind(intent: Intent?): Boolean {
+        handler.removeCallbacksAndMessages(null)
         ForegroundTracker.setConnected(false)
         return super.onUnbind(intent)
     }

@@ -165,6 +165,8 @@ fun GuardScreen(onBack: () -> Unit, onOpenPicker: () -> Unit) {
         )
         Spacer(Modifier.height(12.dp))
         Button(onClick = onOpenPicker) { Text("Choose apps to guard") }
+        Spacer(Modifier.height(12.dp))
+        PracticeBlockCard(status.accessibility)
         Spacer(Modifier.height(32.dp))
     }
 }
