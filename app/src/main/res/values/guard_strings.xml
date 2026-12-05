@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="focus_guard_service_description">StudyPilot Focus Guard notices which app comes to the front during a focus session so it can help you stay on task. In this version it only receives app-opened events. It does not read your screen, messages or passwords.</string>
+</resources>

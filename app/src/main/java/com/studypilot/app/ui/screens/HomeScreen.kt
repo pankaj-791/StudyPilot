@@ -42,7 +42,7 @@ import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 
 @Composable
-fun HomeScreen(userName: String, onOpenTimetable: () -> Unit, onOpenFocus: () -> Unit, vm: HomeViewModel = viewModel()) {
+fun HomeScreen(userName: String, onOpenTimetable: () -> Unit, onOpenFocus: () -> Unit, onOpenGuard: () -> Unit, vm: HomeViewModel = viewModel()) {
     val data by vm.dashboard.collectAsStateWithLifecycle()
     val d = data
     val today = LocalDate.now().toEpochDay()
@@ -64,6 +64,8 @@ fun HomeScreen(userName: String, onOpenTimetable: () -> Unit, onOpenFocus: () ->
             Text(if (d.streakDays > 0) "${d.streakDays}-day streak. Keep it going!" else "Let's get studying today.", fontSize = 15.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             GoalCard(d, onOpenTimetable)
             FocusEntryCard(onOpenFocus, d.focusTodayMinutes, d.focusTotalMinutes)
+        Spacer(Modifier.height(12.dp))
+        GuardEntryCard(onOpenGuard)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 StatCard("Study time", formatMinutes(d.totalDoneMinutes), Modifier.weight(1f))
                 StatCard("Sessions done", "${d.doneCount}", Modifier.weight(1f))
