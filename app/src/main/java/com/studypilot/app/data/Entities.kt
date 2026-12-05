@@ -216,3 +216,17 @@ data class Formula(
     val isFavorite: Boolean = false,
     val createdAt: Long
 )
+
+@Entity(
+    tableName = "focus_sessions",
+    foreignKeys = [ForeignKey(entity = Subject::class, parentColumns = ["id"], childColumns = ["subjectId"], onDelete = ForeignKey.SET_NULL)],
+    indices = [Index("subjectId"), Index("startedAt")]
+)
+data class FocusSession(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val subjectId: Long?,
+    val startedAt: Long,
+    val plannedSeconds: Int,
+    val actualSeconds: Int,
+    val completed: Boolean
+)

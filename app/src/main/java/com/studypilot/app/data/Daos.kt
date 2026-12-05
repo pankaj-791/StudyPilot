@@ -214,3 +214,15 @@ interface FormulaDao {
     @Delete
     suspend fun delete(formula: Formula)
 }
+
+@Dao
+interface FocusDao {
+    @Query("SELECT * FROM focus_sessions ORDER BY startedAt DESC")
+    fun observeAll(): Flow<List<FocusSession>>
+
+    @Insert
+    suspend fun insert(session: FocusSession): Long
+
+    @Query("DELETE FROM focus_sessions")
+    suspend fun deleteAll()
+}
