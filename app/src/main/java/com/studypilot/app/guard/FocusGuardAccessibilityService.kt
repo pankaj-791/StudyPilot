@@ -8,6 +8,8 @@ import android.os.SystemClock
 import android.view.accessibility.AccessibilityEvent
 import com.studypilot.app.domain.BlockDebounce
 import com.studypilot.app.domain.BlockDecision
+import com.studypilot.app.domain.GuardGate
+import com.studypilot.app.focus.FocusEngine
 
 class FocusGuardAccessibilityService : AccessibilityService() {
     private val handler = Handler(Looper.getMainLooper())
@@ -22,7 +24,7 @@ class FocusGuardAccessibilityService : AccessibilityService() {
         if (event == null || event.eventType != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return
         val pkg = event.packageName?.toString() ?: return
         ForegroundTracker.report(pkg)
-        if (!GuardSession.isActive()) return
+        if (!guardActive()) return
         val block = BlockDecision.shouldBlock(
             pkg, GuardSettings.readMode(this), GuardLists.read(this), Exemptions.get(this)
         )
@@ -31,6 +33,12 @@ class FocusGuardAccessibilityService : AccessibilityService() {
         GuardSession.recordBlock(pkg)
         performGlobalAction(GLOBAL_ACTION_HOME)
         handler.postDelayed({ BlockActivity.launch(this, pkg) }, 350)
+    }
+
+    private fun guardActive(): Boolean {
+        if (GuardSession.isActive()) return true
+        val s = FocusEngine.state.value
+        return GuardGate.focusGuardActive(GuardSettings.readBlockDuringFocus(this), s.running, s.phase.name == "FOCUS")
     }
 
     override fun onInterrupt() {
