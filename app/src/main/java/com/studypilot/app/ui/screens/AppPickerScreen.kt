@@ -39,6 +39,7 @@ import com.studypilot.app.domain.AppPickerLogic
 import com.studypilot.app.domain.MarkSets
 import com.studypilot.app.guard.AppLister
 import com.studypilot.app.guard.GuardLists
+import com.studypilot.app.guard.StrictMode
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -53,6 +54,7 @@ fun AppPickerScreen(onBack: () -> Unit) {
         apps = withContext(Dispatchers.IO) { AppLister.launchable(context) }
     }
     fun update(new: MarkSets) {
+        if (StrictMode.isLocked()) return
         marks = new
         GuardLists.save(context, new)
     }
@@ -70,6 +72,9 @@ fun AppPickerScreen(onBack: () -> Unit) {
             "Block = Focus Guard will stop this app during a focus session. Allow = stays usable. Neutral = not on any list. Nothing is blocked yet; blocking comes in the next phase. Your choices are saved on this phone.",
             fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
         )
+        if (StrictMode.isLocked()) {
+            Text("Strict Mode is on: your lists are locked during this focus session.", fontSize = 13.sp, color = MaterialTheme.colorScheme.error)
+        }
         Spacer(Modifier.height(8.dp))
         Text(
             "${marks.block.size} blocked, ${marks.allow.size} always allowed",

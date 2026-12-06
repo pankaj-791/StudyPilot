@@ -25,6 +25,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.studypilot.app.focus.FocusEngine
 import com.studypilot.app.guard.GuardSettings
+import com.studypilot.app.guard.StrictMode
 
 @Composable
 fun FocusBlockSwitchCard(accessibilityOn: Boolean) {
@@ -48,7 +49,7 @@ fun FocusBlockSwitchCard(accessibilityOn: Boolean) {
                         fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
-                Switch(checked = on, onCheckedChange = { on = it; GuardSettings.saveBlockDuringFocus(context, it) })
+                Switch(checked = on, enabled = !StrictMode.isLocked(), onCheckedChange = { on = it; GuardSettings.saveBlockDuringFocus(context, it) })
             }
             Spacer(Modifier.height(6.dp))
             Text(status, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)

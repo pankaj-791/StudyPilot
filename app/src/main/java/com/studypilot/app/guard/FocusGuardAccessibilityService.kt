@@ -8,8 +8,7 @@ import android.os.SystemClock
 import android.view.accessibility.AccessibilityEvent
 import com.studypilot.app.domain.BlockDebounce
 import com.studypilot.app.domain.BlockDecision
-import com.studypilot.app.domain.GuardGate
-import com.studypilot.app.focus.FocusEngine
+import com.studypilot.app.domain.StrictLogic
 
 class FocusGuardAccessibilityService : AccessibilityService() {
     private val handler = Handler(Looper.getMainLooper())
@@ -17,6 +16,7 @@ class FocusGuardAccessibilityService : AccessibilityService() {
 
     override fun onServiceConnected() {
         super.onServiceConnected()
+        StrictMode.init(this)
         ForegroundTracker.setConnected(true)
     }
 
@@ -25,7 +25,8 @@ class FocusGuardAccessibilityService : AccessibilityService() {
         val pkg = event.packageName?.toString() ?: return
         ForegroundTracker.report(pkg)
         if (!guardActive()) return
-        val block = BlockDecision.shouldBlock(
+        val strictExtra = StrictMode.isLocked() && StrictLogic.extraBlocked(pkg)
+        val block = strictExtra || BlockDecision.shouldBlock(
             pkg, GuardSettings.readMode(this), GuardLists.read(this), Exemptions.get(this)
         )
         if (!block) return
@@ -37,8 +38,8 @@ class FocusGuardAccessibilityService : AccessibilityService() {
 
     private fun guardActive(): Boolean {
         if (GuardSession.isActive()) return true
-        val s = FocusEngine.state.value
-        return GuardGate.focusGuardActive(GuardSettings.readBlockDuringFocus(this), s.running, s.phase.name == "FOCUS")
+        if (StrictMode.isUnlockedNow()) return false
+        return StrictMode.focusGuardOn()
     }
 
     override fun onInterrupt() {

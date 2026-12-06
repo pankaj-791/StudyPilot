@@ -31,6 +31,7 @@ import com.studypilot.app.domain.GuardMode
 import com.studypilot.app.guard.GuardLists
 import com.studypilot.app.guard.GuardSession
 import com.studypilot.app.guard.GuardSettings
+import com.studypilot.app.guard.StrictMode
 import com.studypilot.app.guard.appLabel
 import kotlinx.coroutines.delay
 
@@ -64,8 +65,8 @@ fun PracticeBlockCard(accessibilityOn: Boolean) {
             )
             Spacer(Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(selected = mode == GuardMode.BLOCK_LIST, onClick = { mode = GuardMode.BLOCK_LIST; GuardSettings.saveMode(context, mode) }, label = { Text("Block list") })
-                FilterChip(selected = mode == GuardMode.ALLOW_LIST, onClick = { mode = GuardMode.ALLOW_LIST; GuardSettings.saveMode(context, mode) }, label = { Text("Allow list only") })
+                FilterChip(selected = mode == GuardMode.BLOCK_LIST, onClick = { if (!StrictMode.isLocked()) { mode = GuardMode.BLOCK_LIST; GuardSettings.saveMode(context, mode) } }, label = { Text("Block list") })
+                FilterChip(selected = mode == GuardMode.ALLOW_LIST, onClick = { if (!StrictMode.isLocked()) { mode = GuardMode.ALLOW_LIST; GuardSettings.saveMode(context, mode) } }, label = { Text("Allow list only") })
             }
             Spacer(Modifier.height(4.dp))
             Text(

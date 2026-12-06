@@ -16,6 +16,7 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.MutableStateFlow
+import com.studypilot.app.guard.StrictMode
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -114,6 +115,10 @@ object FocusEngine {
     }
 
     fun pause() {
+        if (StrictMode.isLocked()) {
+            _state.value = _state.value.copy(message = StrictMode.LOCK_MESSAGE)
+            return
+        }
         val s = _state.value
         if (!s.running) return
         val left = remainingNow()
@@ -159,6 +164,10 @@ object FocusEngine {
     }
 
     fun reset() {
+        if (StrictMode.isLocked()) {
+            _state.value = _state.value.copy(message = StrictMode.LOCK_MESSAGE)
+            return
+        }
         ticker?.cancel()
         val s = _state.value
         if (s.phase == Phase.FOCUS) {
