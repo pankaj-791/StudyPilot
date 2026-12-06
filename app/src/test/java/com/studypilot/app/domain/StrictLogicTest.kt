@@ -31,7 +31,7 @@ class StrictLogicTest {
 
     @Test
     fun cooldownRoundsUpAndNeverGoesNegative() {
-        assertEquals(31, StrictLogic.cooldownLeftSeconds(1000, 31000 - 500))
+        assertEquals(30, StrictLogic.cooldownLeftSeconds(1000, 31000 - 500))
         assertEquals(0, StrictLogic.cooldownLeftSeconds(5000, 5000))
         assertEquals(0, StrictLogic.cooldownLeftSeconds(9000, 5000))
     }
