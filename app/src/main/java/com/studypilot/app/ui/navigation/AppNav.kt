@@ -120,7 +120,7 @@ fun StudyPilotApp(userName: String) {
             composable("notes_formulas") { FormulasScreen(onBack = { navController.popBackStack() }) }
             composable("home_focus") { FocusScreen(onBack = { navController.popBackStack() }, onOpenHistory = { navController.navigate("home_focus_history") }) }
             composable("home_focus_history") { FocusHistoryScreen(onBack = { navController.popBackStack() }) }
-        composable("home_guard") { GuardScreen(onBack = { navController.popBackStack() }, &, onOpenReport = { navController.navigate("home_guard_report") }) }
+        composable("home_guard") { GuardScreen(onBack = { navController.popBackStack() }, onOpenPicker = { navController.navigate("home_guard_apps") }, onOpenReport = { navController.navigate("home_guard_report") }) }
         composable("home_guard_apps") { AppPickerScreen(onBack = { navController.popBackStack() }) }
         composable("home_guard_report") { DistractionReportScreen(onBack = { navController.popBackStack() }) }
             composable(Tab.Notes.route) { NotesScreen(onOpenNote = { id -> navController.navigate("notes/$id") }, onOpenFlashcards = { navController.navigate("notes_flashcards") }, onOpenQuizzes = { navController.navigate("notes_quizzes") }, onOpenFormulas = { navController.navigate("notes_formulas") }) }
