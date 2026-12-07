@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.studypilot.app.domain.DashboardData
+import com.studypilot.app.ui.components.StudyPilotThemeSelector
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 
@@ -56,6 +57,7 @@ fun HomeScreen(userName: String, onOpenTimetable: () -> Unit, onOpenFocus: () ->
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         Text("Hello, $userName!", fontSize = 28.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground)
+        StudyPilotThemeSelector()
         if (d == null) {
             Box(Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator()
