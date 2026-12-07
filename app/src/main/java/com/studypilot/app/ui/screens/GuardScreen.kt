@@ -45,11 +45,9 @@ import com.studypilot.app.guard.DetectionTest
 import com.studypilot.app.guard.GuardPermissions
 import com.studypilot.app.guard.InstalledApps
 import com.studypilot.app.guard.appLabel
-import com.studypilot.app.ui.theme.Gold
+import com.studypilot.app.ui.theme.studyColors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-
-private val ReadyGreen = Color(0xFF22C55E)
 
 @Composable
 fun GuardScreen(onBack: () -> Unit, onOpenPicker: () -> Unit, onOpenReport: () -> Unit) {
@@ -153,7 +151,7 @@ fun GuardScreen(onBack: () -> Unit, onOpenPicker: () -> Unit, onOpenReport: () -
                             accessibility.isNotEmpty() -> "Only the accessibility service worked. Check usage access above."
                             else -> "Neither method saw another app. Did you switch to a different app during the test? If yes, check the permissions above."
                         }
-                        Text(verdict, fontWeight = FontWeight.SemiBold, color = if (usage.isNotEmpty() && accessibility.isNotEmpty()) ReadyGreen else Gold)
+                        Text(verdict, fontWeight = FontWeight.SemiBold, color = if (usage.isNotEmpty() && accessibility.isNotEmpty()) MaterialTheme.studyColors.success else MaterialTheme.studyColors.warning)
                     }
                 }
             }
@@ -193,7 +191,7 @@ private fun PermissionCard(title: String, why: String, granted: Boolean, optiona
                     fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.weight(1f)
                 )
-                Text(if (granted) "Ready" else "Not set", fontWeight = FontWeight.SemiBold, color = if (granted) ReadyGreen else Gold)
+                Text(if (granted) "Ready" else "Not set", fontWeight = FontWeight.SemiBold, color = if (granted) MaterialTheme.studyColors.success else MaterialTheme.studyColors.warning)
             }
             Spacer(Modifier.height(4.dp))
             Text(why, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)

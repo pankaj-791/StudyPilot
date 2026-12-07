@@ -14,12 +14,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.School
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -28,14 +25,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.studypilot.app.ui.theme.Cyan
-import com.studypilot.app.ui.theme.Navy900
-import com.studypilot.app.ui.theme.Violet
+import com.studypilot.app.ui.components.StudyPilotButton
 
 @Composable
 fun WelcomeScreen(onStart: (String) -> Unit) {
@@ -44,7 +37,7 @@ fun WelcomeScreen(onStart: (String) -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(Navy900, Color(0xFF2A1F6B))))
+            .background(MaterialTheme.colorScheme.background)
             .systemBarsPadding()
             .imePadding()
             .verticalScroll(rememberScrollState())
@@ -55,14 +48,14 @@ fun WelcomeScreen(onStart: (String) -> Unit) {
         Icon(
             imageVector = Icons.Filled.School,
             contentDescription = null,
-            tint = Cyan,
-            modifier = Modifier.size(96.dp)
+            tint = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.size(88.dp)
         )
         Spacer(Modifier.height(16.dp))
-        Text("StudyPilot", color = Color.White, fontSize = 40.sp, fontWeight = FontWeight.Bold)
-        Text("Plan • Focus • Learn • Excel", color = Cyan, fontSize = 16.sp)
+        Text("StudyPilot", color = MaterialTheme.colorScheme.onBackground, fontSize = 36.sp, fontWeight = FontWeight.Bold)
+        Text("Plan • Focus • Learn • Excel", color = MaterialTheme.colorScheme.primary, fontSize = 16.sp)
         Spacer(Modifier.height(8.dp))
-        Text("Your AI Study Companion", color = Color(0xFFB4BAD6), fontSize = 14.sp)
+        Text("Your study companion", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 14.sp)
         Spacer(Modifier.height(48.dp))
         OutlinedTextField(
             value = name,
@@ -70,31 +63,14 @@ fun WelcomeScreen(onStart: (String) -> Unit) {
             label = { Text("What should we call you?") },
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
-            shape = MaterialTheme.shapes.medium,
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedTextColor = Color.White,
-                unfocusedTextColor = Color.White,
-                focusedBorderColor = Cyan,
-                unfocusedBorderColor = Color(0xFF5A6290),
-                cursorColor = Cyan,
-                focusedLabelColor = Cyan,
-                unfocusedLabelColor = Color(0xFFB4BAD6)
-            )
+            shape = MaterialTheme.shapes.medium
         )
         Spacer(Modifier.height(24.dp))
-        Button(
+        StudyPilotButton(
+            text = "Get Started",
             onClick = { onStart(trimmed) },
             enabled = trimmed.isNotEmpty(),
-            modifier = Modifier.fillMaxWidth().height(54.dp),
-            shape = MaterialTheme.shapes.large,
-            colors = ButtonDefaults.buttonColors(
-                containerColor = Violet,
-                contentColor = Color.White,
-                disabledContainerColor = Color(0xFF3A3F66),
-                disabledContentColor = Color(0xFF8B91B8)
-            )
-        ) {
-            Text("Get Started", fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
-        }
+            modifier = Modifier.fillMaxWidth()
+        )
     }
 }
