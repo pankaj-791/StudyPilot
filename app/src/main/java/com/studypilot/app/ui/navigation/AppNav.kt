@@ -6,7 +6,7 @@ import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.EditNote
 import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.SmartToy
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -32,6 +32,7 @@ import com.studypilot.app.ui.screens.GuardScreen
 import com.studypilot.app.ui.screens.AppPickerScreen
 import com.studypilot.app.ui.screens.DistractionReportScreen
 import com.studypilot.app.ui.screens.RewardsScreen
+import com.studypilot.app.ui.screens.SettingsScreen
 import com.studypilot.app.ui.screens.FocusHistoryScreen
 import com.studypilot.app.ui.screens.FocusScreen
 import com.studypilot.app.ui.screens.FormulasScreen
@@ -50,7 +51,7 @@ import com.studypilot.app.ui.screens.TimetableScreen
 enum class Tab(val route: String, val label: String, val icon: ImageVector) {
     Home("home", "Home", Icons.Filled.Home),
     Planner("planner", "Planner", Icons.Filled.CalendarMonth),
-    Tutor("tutor", "AI Tutor", Icons.Filled.SmartToy),
+    Tutor("tutor", "AI", Icons.Filled.AutoAwesome),
     Notes("notes", "Notes", Icons.Filled.EditNote),
     Progress("progress", "Progress", Icons.Filled.BarChart)
 }
@@ -99,7 +100,7 @@ fun StudyPilotApp(userName: String) {
             startDestination = Tab.Home.route,
             modifier = Modifier.padding(padding)
         ) {
-            composable(Tab.Home.route) { HomeScreen(userName, onOpenTimetable = { navController.navigate("planner_timetable") }, onOpenFocus = { navController.navigate("home_focus") }, onOpenGuard = { navController.navigate("home_guard") }, onOpenRewards = { navController.navigate("home_rewards") }) }
+            composable(Tab.Home.route) { HomeScreen(userName, onOpenTimetable = { navController.navigate("planner_timetable") }, onOpenFocus = { navController.navigate("home_focus") }, onOpenGuard = { navController.navigate("home_guard") }, onOpenRewards = { navController.navigate("home_rewards") }, onOpenSettings = { navController.navigate("settings") }) }
             composable(Tab.Planner.route) {
                 PlannerScreen(onOpenSubject = { id -> navController.navigate("planner/$id") }, onOpenExams = { navController.navigate("planner_exams") }, onOpenTimetable = { navController.navigate("planner_timetable") })
             }
@@ -125,6 +126,7 @@ fun StudyPilotApp(userName: String) {
         composable("home_guard_apps") { AppPickerScreen(onBack = { navController.popBackStack() }) }
         composable("home_guard_report") { DistractionReportScreen(onBack = { navController.popBackStack() }) }
         composable("home_rewards") { RewardsScreen(onBack = { navController.popBackStack() }) }
+        composable("settings") { SettingsScreen(onBack = { navController.popBackStack() }, onOpenGuard = { navController.navigate("home_guard") }, onOpenPicker = { navController.navigate("home_guard_apps") }, onOpenReport = { navController.navigate("home_guard_report") }, onOpenRewards = { navController.navigate("home_rewards") }) }
             composable(Tab.Notes.route) { NotesScreen(onOpenNote = { id -> navController.navigate("notes/$id") }, onOpenFlashcards = { navController.navigate("notes_flashcards") }, onOpenQuizzes = { navController.navigate("notes_quizzes") }, onOpenFormulas = { navController.navigate("notes_formulas") }) }
             composable(Tab.Progress.route) { ProgressScreen() }
         }

@@ -18,9 +18,13 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -38,12 +42,11 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.studypilot.app.domain.DashboardData
-import com.studypilot.app.ui.components.StudyPilotThemeSelector
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 
 @Composable
-fun HomeScreen(userName: String, onOpenTimetable: () -> Unit, onOpenFocus: () -> Unit, onOpenGuard: () -> Unit, onOpenRewards: () -> Unit, vm: HomeViewModel = viewModel()) {
+fun HomeScreen(userName: String, onOpenTimetable: () -> Unit, onOpenFocus: () -> Unit, onOpenGuard: () -> Unit, onOpenRewards: () -> Unit, onOpenSettings: () -> Unit, vm: HomeViewModel = viewModel()) {
     val data by vm.dashboard.collectAsStateWithLifecycle()
     val d = data
     val today = LocalDate.now().toEpochDay()
@@ -56,8 +59,8 @@ fun HomeScreen(userName: String, onOpenTimetable: () -> Unit, onOpenFocus: () ->
             .padding(horizontal = 20.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) { IconButton(onClick = onOpenSettings) { Icon(Icons.Filled.Settings, contentDescription = "Settings", tint = MaterialTheme.colorScheme.onSurfaceVariant) } }
         Text("Hello, $userName!", fontSize = 28.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground)
-        StudyPilotThemeSelector()
         if (d == null) {
             Box(Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator()
