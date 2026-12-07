@@ -52,7 +52,7 @@ import kotlinx.coroutines.withContext
 private val ReadyGreen = Color(0xFF22C55E)
 
 @Composable
-fun GuardScreen(onBack: () -> Unit, onOpenPicker: () -> Unit) {
+fun GuardScreen(onBack: () -> Unit, onOpenPicker: () -> Unit, onOpenReport: () -> Unit) {
     val context = LocalContext.current
     val owner = LocalLifecycleOwner.current
     var status by remember { mutableStateOf(GuardPermissions.read(context)) }
@@ -165,6 +165,8 @@ fun GuardScreen(onBack: () -> Unit, onOpenPicker: () -> Unit) {
         )
         Spacer(Modifier.height(12.dp))
         Button(onClick = onOpenPicker) { Text("Choose apps to guard") }
+        Spacer(Modifier.height(8.dp))
+        OutlinedButton(onClick = onOpenReport) { Text("Distraction report") }
         Spacer(Modifier.height(12.dp))
         StrictModeCard(status.accessibility)
         Spacer(Modifier.height(12.dp))

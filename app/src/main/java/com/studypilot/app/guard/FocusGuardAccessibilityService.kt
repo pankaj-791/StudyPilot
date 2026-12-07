@@ -32,6 +32,7 @@ class FocusGuardAccessibilityService : AccessibilityService() {
         if (!block) return
         if (!debounce.allow(pkg, SystemClock.elapsedRealtime())) return
         GuardSession.recordBlock(pkg)
+        if (!GuardSession.isActive()) BlockLog.append(this, pkg)
         performGlobalAction(GLOBAL_ACTION_HOME)
         handler.postDelayed({ BlockActivity.launch(this, pkg) }, 350)
     }
