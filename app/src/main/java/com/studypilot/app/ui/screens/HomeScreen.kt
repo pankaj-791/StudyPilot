@@ -42,7 +42,7 @@ import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 
 @Composable
-fun HomeScreen(userName: String, onOpenTimetable: () -> Unit, onOpenFocus: () -> Unit, onOpenGuard: () -> Unit, vm: HomeViewModel = viewModel()) {
+fun HomeScreen(userName: String, onOpenTimetable: () -> Unit, onOpenFocus: () -> Unit, onOpenGuard: () -> Unit, onOpenRewards: () -> Unit, vm: HomeViewModel = viewModel()) {
     val data by vm.dashboard.collectAsStateWithLifecycle()
     val d = data
     val today = LocalDate.now().toEpochDay()
@@ -66,6 +66,8 @@ fun HomeScreen(userName: String, onOpenTimetable: () -> Unit, onOpenFocus: () ->
             FocusEntryCard(onOpenFocus, d.focusTodayMinutes, d.focusTotalMinutes)
         Spacer(Modifier.height(12.dp))
         GuardEntryCard(onOpenGuard)
+        Spacer(Modifier.height(12.dp))
+        RewardsEntryCard(onOpenRewards)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 StatCard("Study time", formatMinutes(d.totalDoneMinutes), Modifier.weight(1f))
                 StatCard("Sessions done", "${d.doneCount}", Modifier.weight(1f))
