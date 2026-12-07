@@ -34,7 +34,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.studypilot.app.domain.QuizScoring
-import com.studypilot.app.ui.theme.studyColors
+
+private val RightGreen = Color(0xFF22C55E)
+private val WrongRed = Color(0xFFEF4444)
 
 @Composable
 fun QuizTakeScreen(onBack: () -> Unit, vm: QuizTakeViewModel = viewModel()) {
@@ -76,8 +78,8 @@ fun QuizTakeScreen(onBack: () -> Unit, vm: QuizTakeViewModel = viewModel()) {
                     Spacer(Modifier.height(16.dp))
                     question.optionList().forEachIndexed { i, option ->
                         val container = when {
-                            vm.checked && i == question.correctIndex -> MaterialTheme.studyColors.success.copy(alpha = 0.25f)
-                            vm.checked && i == vm.selected -> MaterialTheme.colorScheme.error.copy(alpha = 0.25f)
+                            vm.checked && i == question.correctIndex -> RightGreen.copy(alpha = 0.25f)
+                            vm.checked && i == vm.selected -> WrongRed.copy(alpha = 0.25f)
                             i == vm.selected -> MaterialTheme.colorScheme.primary.copy(alpha = 0.25f)
                             else -> MaterialTheme.colorScheme.surface
                         }
@@ -92,7 +94,7 @@ fun QuizTakeScreen(onBack: () -> Unit, vm: QuizTakeViewModel = viewModel()) {
                     }
                     if (vm.checked) {
                         val right = vm.selected == question.correctIndex
-                        Text(if (right) "Correct!" else "Not quite. The right answer is ${'A' + question.correctIndex}.", fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = if (right) MaterialTheme.studyColors.success else MaterialTheme.colorScheme.error)
+                        Text(if (right) "Correct!" else "Not quite. The right answer is ${'A' + question.correctIndex}.", fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = if (right) RightGreen else WrongRed)
                         if (question.explanation.isNotBlank()) {
                             Spacer(Modifier.height(6.dp))
                             Text(question.explanation, fontSize = 14.sp, textAlign = TextAlign.Start, color = MaterialTheme.colorScheme.onSurfaceVariant)
