@@ -128,7 +128,7 @@ fun StudyPilotApp(userName: String) {
         composable("home_rewards") { RewardsScreen(onBack = { navController.popBackStack() }) }
         composable("settings") { SettingsScreen(onBack = { navController.popBackStack() }, onOpenGuard = { navController.navigate("home_guard") }, onOpenPicker = { navController.navigate("home_guard_apps") }, onOpenReport = { navController.navigate("home_guard_report") }, onOpenRewards = { navController.navigate("home_rewards") }) }
             composable(Tab.Notes.route) { NotesScreen(onOpenNote = { id -> navController.navigate("notes/$id") }, onOpenFlashcards = { navController.navigate("notes_flashcards") }, onOpenQuizzes = { navController.navigate("notes_quizzes") }, onOpenFormulas = { navController.navigate("notes_formulas") }) }
-            composable(Tab.Progress.route) { ProgressScreen() }
+            composable(Tab.Progress.route) { ProgressScreen(onOpenAchievements = { navController.navigate("home_rewards") }) }
         }
     }
 }

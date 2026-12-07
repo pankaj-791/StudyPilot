@@ -76,5 +76,3 @@ fun TutorScreen() = TabScaffold("AI Tutor", "Ask anything about your studies", "
 @Composable
 fun NotesPlaceholder() = TabScaffold("Notes", "Your notes by subject", "Phase 5")
 
-@Composable
-fun ProgressScreen() = TabScaffold("Progress", "Your study analytics", "Phase 4 and Phase 10")
